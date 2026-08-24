@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xwitter</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar is-transparent" aria-label="main navigation">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item is-flex is-gap-2" href="/">
+            <span class="title is-5 mb-0">Xwitter</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero is-medium">
+        <div class="hero-body">
+          <div class="container">
+            <div class="columns is-centered">
+              <div class="column is-8-tablet is-6-desktop is-5-widescreen">
+                <div class="has-text-centered mb-6">
+                  <h1 class="title is-2">What is happening?</h1>
+                </div>
+
+                <div class="box p-6">
+                  <form action="/xweet" method="POST">
+                    <div class="field">
+                      <div class="control">
+                        <textarea
+                          class="textarea is-medium"
+                          id="content"
+                          name="content"
+                          rows="5"
+                          placeholder="Write something worth sharing..."
+                          required
+                        ></textarea>
+                      </div>
+                    </div>
+
+                    <div class="field mt-5">
+                      <div class="control">
+                        <button
+                          class="button is-primary is-medium is-fullwidth"
+                          type="submit"
+                        >
+                          Xweet it!
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

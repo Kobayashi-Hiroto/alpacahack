@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xwitter</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar is-transparent" aria-label="main navigation">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item is-flex is-gap-2" href="/">
+            <span class="title is-5 mb-0">Xwitter</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section is-medium">
+        <div class="container">
+          <div class="columns is-centered">
+            <div class="column is-8-tablet is-6-desktop is-5-widescreen">
+              <div class="card">
+                <div class="card-content p-6">
+                  <article class="media">
+                    <div class="media-content">
+
+                      <div class="content">
+                        <p id="content" class="is-size-5"></p>
+                      </div>
+
+                      <hr />
+
+                      <div class="level is-mobile">
+                        <div class="level-left">
+                          <div class="level-item">
+                            <span id="likes" class="tag is-medium"
+                              >Likes: {{.Likes}}</span
+                            >
+                          </div>
+                        </div>
+                        <div class="level-right">
+                          <div class="level-item buttons">
+                            <button
+                              id="dislikeButton"
+                              class="button is-danger is-light"
+                              type="button"
+                            >
+                              Dislike
+                            </button>
+                            <button
+                              id="likeButton"
+                              class="button is-primary"
+                              type="button"
+                            >
+                              Like
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p class="has-text-centered mt-5">
+                <a class="has-text-grey" href="/">&larr; Back to Xwitter</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      async function click(action) {
+        if (!["like", "dislike"].includes(action))
+          throw Error("Unknown action");
+        const response = await fetch(`/${action}/{{.ID}}`, {
+          method: "POST",
+        });
+
+        if (response.ok) {
+          const likes = await response.text();
+          document.getElementById("likes").textContent = "Likes: " + likes;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("dislikeButton")
+          .addEventListener("click", () => click("dislike"));
+
+        document
+          .getElementById("likeButton")
+          .addEventListener("click", () => click("like"));
+
+        document.getElementById("content").textContent = "{{.Content}}";
+      });
+    </script>
+  </body>
+</html>
