@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Users</h1>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+      </tr>
+      <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td>
+          <form
+            method="post"
+            th:action="@{/admin/users/{userid}(userid=${user.id})}"
+          >
+            <select name="role">
+              <option th:selected="${user.role == 'ADMIN'}">ADMIN</option>
+              <option th:selected="${user.role == 'GUEST'}">
+                GUEST
+              </option></select
+            ><button type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
