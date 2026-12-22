@@ -1,0 +1,14 @@
+services:
+  llm:
+    build: ./llm
+    restart: unless-stopped
+  challenge:
+    build: ./app
+    depends_on:
+      llm:
+        condition: service_healthy
+    environment:
+      FLAG: Alpaca{dummy}
+    ports:
+      - "${PORT:-1337}:1337"
+    restart: unless-stopped
