@@ -1,0 +1,6 @@
+Username: alpaca' --
+Password: a
+Username: reindeer' --
+Password: a
+Username: a
+Password: a' OR username LIKE 's%
