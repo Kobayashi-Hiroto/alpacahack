@@ -1,0 +1,9 @@
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    init: true
+    ports:
+      - ${PORT:-3000}:3000
+    environment:
+      - FLAG=TSGLIVE{FAKE_FLAG_FOR_LOCAL_TESTING}
